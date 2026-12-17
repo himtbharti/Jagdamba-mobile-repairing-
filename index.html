@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>जगदम्बा मोबाइल रिपेयर | ऑनलाइन स्टोर</title>
+<style>
+:root{--ink:#101827;--muted:#657084;--brand:#1463ff;--bg:#f4f6fb;--card:#fff;--line:#e7ebf2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--ink);color:#fff;padding:16px max(18px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:800}.logo span{color:#82adff}.tag{font-size:12px;color:#c8d2e4}
+nav{display:flex;gap:16px;flex-wrap:wrap}nav a{color:#e9efff;text-decoration:none;font-size:14px}
+.hero{background:linear-gradient(120deg,#102344,#1458cb);color:white;padding:44px 20px}
+.wrap{max-width:1100px;margin:auto}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.2;margin:0 0 12px}.hero p{color:#e1eaff;max-width:620px;margin:0 0 22px}
+.btn{border:0;border-radius:12px;padding:12px 17px;background:var(--brand);color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}.btn.light{background:white;color:#174eb5}.btn.outline{background:white;color:var(--ink);border:1px solid var(--line)}
+main{max-width:1100px;margin:28px auto;padding:0 16px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 15px}.section-head h2{margin:0;font-size:23px}.muted{color:var(--muted);font-size:14px}
+.search{width:min(100%,340px);padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:white}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.chip{border:1px solid var(--line);background:white;border-radius:999px;padding:8px 13px;cursor:pointer}.chip.active{background:#e8f0ff;border-color:#a9c5ff;color:#104fc4}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.product{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}.pic{height:135px;display:grid;place-items:center;background:linear-gradient(135deg,#edf3ff,#f8faff);font-size:54px}.info{padding:14px}.info h3{margin:0 0 6px;font-size:16px}.price{font-size:19px;font-weight:800;margin:9px 0}.old{font-size:13px;color:#8992a2;text-decoration:line-through;margin-left:6px}.info .btn{width:100%;margin-top:5px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:20px}.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.service{padding:15px;border:1px solid var(--line);border-radius:13px;background:#fff}.service b{display:block;margin-bottom:5px}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:6px 0 12px;background:#fff}.cartline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+footer{margin-top:40px;background:#101827;color:#dce5f5;padding:28px 18px;text-align:center}.small{font-size:12px;color:#9eacc3}
+@media(max-width:650px){.two{grid-template-columns:1fr}.hero{padding:34px 18px}header{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div><div class="logo">📱 <span>जगदम्बा मोबाइल रिपेयर</span></div><div class="tag">मोबाइल रिपेयरिंग • एक्सेसरीज • होम डिलीवरी</div></div><nav><a href="#products">प्रोडक्ट्स</a><a href="#repair">रिपेयरिंग</a><a href="#order">ऑर्डर</a><a href="#contact">संपर्क</a></nav></header>
+<section class="hero"><div class="wrap"><h1>मोबाइल की हर जरूरत,<br>अब आपके घर तक!</h1><p>चार्जर, केबल, ईयरफोन, कवर और मोबाइल एक्सेसरीज ऑनलाइन ऑर्डर करें। मोबाइल रिपेयरिंग के लिए भी संपर्क करें।</p><a class="btn light" href="#products">शॉपिंग शुरू करें</a> <a class="btn" href="#repair">रिपेयरिंग बुक करें</a></div></section>
+<main>
+<div class="section-head"><div><h2 id="products">🛍️ हमारे प्रोडक्ट्स</h2><div class="muted">प्रोडक्ट चुनें और कार्ट में जोड़ें</div></div><input id="search" class="search" placeholder="प्रोडक्ट खोजें…"></div>
+<div class="filters" id="filters"><button class="chip active" data-cat="सभी">सभी</button><button class="chip" data-cat="चार्जर">चार्जर</button><button class="chip" data-cat="केबल">केबल</button><button class="chip" data-cat="ऑडियो">ईयरफोन</button><button class="chip" data-cat="कवर">कवर</button><button class="chip" data-cat="अन्य">अन्य</button></div>
+<div class="grid" id="productsGrid"></div>
+<div class="section-head"><div><h2 id="repair">🛠️ मोबाइल रिपेयरिंग</h2><div class="muted">समस्या बताएं, हम आपसे संपर्क करेंगे</div></div></div>
+<div class="service-grid">
+<div class="service">🔋 <b>बैटरी / चार्जिंग समस्या</b><span class="muted">बैटरी, चार्जिंग जैक और पावर की जांच</span></div>
+<div class="service">📱 <b>डिस्प्ले / टच</b><span class="muted">स्क्रीन और टच संबंधी रिपेयरिंग</span></div>
+<div class="service">🔊 <b>स्पीकर / माइक</b><span class="muted">आवाज, माइक और नेटवर्क समस्या</span></div>
+<div class="service">⚙️ <b>सॉफ्टवेयर / अन्य</b><span class="muted">सॉफ्टवेयर और सामान्य तकनीकी समस्या</span></div>
+</div>
+<div class="section-head"><h2 id="order">🧾 आपका ऑर्डर</h2></div>
+<div class="two">
+<section class="panel"><h3 style="margin-top:0">कार्ट</h3><div id="cart"><p class="muted">अभी कार्ट खाली है।</p></div><div class="cartline"><b>कुल</b><b id="total">₹0</b></div><p class="muted">UPI ID: <b>8209317394@axl</b></p><button class="btn" id="payBtn" type="button" style="width:100%;margin-top:10px">UPI ऐप से भुगतान करें</button><p class="small">भुगतान करने के बाद ऑर्डर WhatsApp पर भेजें। भुगतान की पुष्टि दुकान पर जांचकर करें।</p></section>
+<section class="panel"><h3 style="margin-top:0">डिलीवरी की जानकारी</h3><form id="orderForm">
+<label>आपका नाम</label><input class="field" id="custName" required placeholder="पूरा नाम">
+<label>मोबाइल नंबर</label><input class="field" id="phone" required inputmode="tel" pattern="[0-9]{10}" placeholder="10 अंकों का नंबर">
+<label>डिलीवरी का पता</label><textarea class="field" id="address" required rows="3" placeholder="मोहल्ला, गली और पूरा पता"></textarea>
+<label>नोट (वैकल्पिक)</label><input class="field" id="note" placeholder="जैसे फोन मॉडल / रंग">
+<button class="btn" type="submit" style="width:100%">WhatsApp पर ऑर्डर भेजें</button><p class="small">ऑर्डर WhatsApp पर भेजने से पहले दुकान का नंबर सेट करना जरूरी है।</p>
+</form></section>
+</div>
+<div class="section-head"><h2>रिपेयरिंग रिक्वेस्ट</h2></div>
+<section class="panel"><form id="repairForm"><div class="two"><div><label>नाम</label><input class="field" id="rname" required placeholder="आपका नाम"></div><div><label>मोबाइल नंबर</label><input class="field" id="rphone" required inputmode="tel" placeholder="10 अंकों का नंबर"></div></div><label>मोबाइल मॉडल और समस्या</label><textarea class="field" id="problem" rows="3" required placeholder="जैसे Redmi Note… चार्जिंग नहीं हो रही"></textarea><button class="btn" type="submit">WhatsApp पर रिक्वेस्ट भेजें</button></form></section>
+<div class="section-head"><h2 id="contact">📍 दुकान से संपर्क करें</h2></div>
+<section class="panel"><b>जगदम्बा मोबाइल रिपेयर</b><p class="muted">बाड़मेर, राजस्थान • बाड़मेर शहर और आसपास के गांवों में होम डिलीवरी उपलब्ध</p><p>📞 <span id="displayPhone">8209317394</span></p><p class="small">दुकान का नाम, पता, फोन नंबर और प्रोडक्ट की कीमतें बदलने के लिए नीचे दिए निर्देश देखें।</p></section>
+</main>
+<footer><b>जगदम्बा मोबाइल रिपेयर</b><p class="small">आपकी सेवा में हमेशा • मोबाइल रिपेयरिंग और एक्सेसरीज</p></footer>
+<script>
+// दुकान का WhatsApp नंबर यहां 91 सहित लिखें, जैसे 919876543210
+const SHOP_WHATSAPP = "918209317394";
+const SHOP_UPI = "8209317394@axl";
+const products=[
+{name:"20W फास्ट चार्जर",cat:"चार्जर",price:399,emoji:"🔌"},
+{name:"टाइप-C चार्जिंग केबल",cat:"केबल",price:149,emoji:"〰️"},
+{name:"USB केबल",cat:"केबल",price:99,emoji:"🔗"},
+{name:"वायर्ड ईयरफोन",cat:"ऑडियो",price:199,emoji:"🎧"},
+{name:"मोबाइल बैक कवर",cat:"कवर",price:149,emoji:"📱"},
+{name:"ब्लूटूथ नेकबैंड",cat:"ऑडियो",price:599,emoji:"🎵"},
+{name:"टेम्पर्ड ग्लास",cat:"अन्य",price:99,emoji:"🛡️"},
+{name:"कार मोबाइल होल्डर",cat:"अन्य",price:249,emoji:"🚗"}
+];
+let cart=[];let category="सभी";
+const rupee=n=>"₹"+n;
+function renderProducts(){let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(category==="सभी"||p.cat===category)&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));document.getElementById("productsGrid").innerHTML=list.map(p=>`<article class="product"><div class="pic">${p.emoji}</div><div class="info"><h3>${p.name}</h3><div class="muted">${p.cat}</div><div class="price">${rupee(p.price)}</div><button class="btn" onclick="addToCart('${p.name}')">कार्ट में जोड़ें</button></div></article>`).join("")||'<p class="muted">कोई प्रोडक्ट नहीं मिला।</p>'}
+function addToCart(name){let p=products.find(x=>x.name===name),item=cart.find(x=>x.name===name);if(item)item.qty++;else cart.push({...p,qty:1});renderCart()}
+function renderCart(){let el=document.getElementById("cart");if(!cart.length)el.innerHTML='<p class="muted">अभी कार्ट खाली है।</p>';else el.innerHTML=cart.map((p,i)=>`<div class="cartline"><span>${p.name} × ${p.qty}</span><span>${rupee(p.price*p.qty)} <button onclick="changeQty(${i},-1)">−</button> <button onclick="changeQty(${i},1)">+</button></span></div>`).join("");document.getElementById("total").textContent=rupee(cart.reduce((s,p)=>s+p.price*p.qty,0))}
+function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);renderCart()}
+function sendWA(message){if(SHOP_WHATSAPP.includes("X")){alert("पहले वेबसाइट के कोड में SHOP_WHATSAPP की जगह अपनी दुकान का WhatsApp नंबर डालें।");return}window.open("https://wa.me/"+SHOP_WHATSAPP+"?text="+encodeURIComponent(message),"_blank")}
+document.getElementById("payBtn").addEventListener("click",()=>{
+  if(!cart.length){alert("पहले कार्ट में प्रोडक्ट जोड़ें।");return}
+  const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+  const uri="upi://pay?pa="+encodeURIComponent(SHOP_UPI)
+    +"&pn="+encodeURIComponent("Jagdamba Mobile Repair")
+    +"&am="+encodeURIComponent(total.toFixed(2))
+    +"&cu=INR&tn="+encodeURIComponent("Mobile shop order");
+  window.location.href=uri;
+});
+document.getElementById("search").addEventListener("input",renderProducts);
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");category=b.dataset.cat;renderProducts()}));
+document.getElementById("orderForm").addEventListener("submit",e=>{e.preventDefault();if(!cart.length){alert("पहले कार्ट में प्रोडक्ट जोड़ें।");return}let total=cart.reduce((s,p)=>s+p.price*p.qty,0);let msg="नया ऑर्डर:\\n"+cart.map(p=>`${p.name} × ${p.qty} = ₹${p.price*p.qty}`).join("\\n")+`\\nकुल: ₹${total}\\nUPI ID: ${SHOP_UPI}\\nनाम: ${custName.value}\\nफोन: ${phone.value}\\nपता: ${address.value}\\nनोट: ${note.value}`;sendWA(msg)});
+document.getElementById("repairForm").addEventListener("submit",e=>{e.preventDefault();sendWA(`रिपेयरिंग रिक्वेस्ट\nनाम: ${rname.value}\nफोन: ${rphone.value}\nसमस्या: ${problem.value}`)});
+renderProducts();renderCart();
+</script>
+</body></html>
